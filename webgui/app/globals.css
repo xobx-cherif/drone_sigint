@@ -1,0 +1,198 @@
+:root {
+  --void: #04070d;
+  --void-2: #070c16;
+  --panel: rgba(10, 18, 30, 0.72);
+  --panel-edge: rgba(86, 224, 255, 0.18);
+  --grid: rgba(86, 224, 255, 0.05);
+
+  --cyan: #58e7ff;
+  --cyan-dim: #2b8fa6;
+  --ice: #cdeffb;
+  --amber: #ffb547;
+  --green: #57f2a4;
+  --red: #ff5d6c;
+  --violet: #9b8cff;
+
+  --txt: #cfe6f2;
+  --txt-dim: #6f8aa0;
+  --txt-faint: #44586b;
+
+  --font-hud: "Chakra Petch", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--void);
+  color: var(--txt);
+  font-family: var(--font-hud);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---------- atmospheric backdrop ---------- */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(1200px 800px at 78% -8%, rgba(40, 120, 160, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 12% 108%, rgba(120, 90, 220, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--void) 0%, var(--void-2) 100%);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 92%);
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  box-shadow: inset 0 0 240px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- shared chrome ---------- */
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cyan-dim);
+}
+
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  backdrop-filter: blur(7px);
+}
+
+/* corner ticks for the HUD frame look */
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--cyan);
+  opacity: 0.5;
+}
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.glow-text {
+  text-shadow: 0 0 12px rgba(88, 231, 255, 0.55);
+}
+
+/* subtle blinking status dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+
+::selection {
+  background: rgba(88, 231, 255, 0.3);
+  color: #fff;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--void-2); }
+::-webkit-scrollbar-thumb {
+  background: rgba(88, 231, 255, 0.22);
+  border: 2px solid var(--void-2);
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(88, 231, 255, 0.4); }
+
+/* ---------- leaflet theming (dark HUD) ---------- */
+.leaflet-container {
+  background: #060b14 !important;
+  font-family: var(--font-mono);
+  outline: none;
+}
+/* dim & cool the OSM raster tiles to fit the dark theme */
+.leaflet-tile-pane {
+  filter: grayscale(0.5) invert(0.92) hue-rotate(176deg) brightness(0.95) contrast(0.92);
+}
+.leaflet-bar,
+.leaflet-control-attribution {
+  background: rgba(8, 14, 24, 0.85) !important;
+  color: var(--txt-dim) !important;
+  border: 1px solid var(--panel-edge) !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a {
+  background: rgba(8, 14, 24, 0.85) !important;
+  color: var(--cyan) !important;
+  border-bottom: 1px solid var(--panel-edge) !important;
+}
+.leaflet-bar a:hover { background: rgba(88, 231, 255, 0.15) !important; }
+.leaflet-control-attribution a { color: var(--cyan-dim) !important; }
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(8, 14, 24, 0.95) !important;
+  color: var(--txt) !important;
+  border: 1px solid var(--cyan) !important;
+  border-radius: 2px !important;
+}
+.leaflet-popup-content { font-family: var(--font-mono); font-size: 11px; }

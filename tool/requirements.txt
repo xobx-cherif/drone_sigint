@@ -1,0 +1,10 @@
+# Install CPU torch from the PyTorch index, the rest from PyPI:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+gradio==6.19.0
+plotly==6.8.0
+numpy>=2.0
+torch>=2.2
+transformers>=4.40
+datasets>=2.19
+soundfile>=0.12
+librosa>=0.10

@@ -1,0 +1,14 @@
+# Netlify build config (repo root). The deployable app lives in webgui/.
+# Netlify auto-installs @netlify/plugin-nextjs for Next.js apps, which provides
+# the serverless runtime for the API routes (login, mission stages) and SSR.
+
+[build]
+  base = "webgui"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

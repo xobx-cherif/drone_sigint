@@ -1,0 +1,34 @@
+# ---- dependencies ----
+node_modules/
+**/node_modules/
+
+# ---- Next.js build output ----
+webgui/.next/
+webgui/out/
+webgui/build/
+
+# ---- TypeScript ----
+*.tsbuildinfo
+webgui/next-env.d.ts
+
+# ---- local env / secrets (NEVER commit) ----
+.env
+.env.local
+.env*.local
+*.pem
+
+# ---- instructor handouts — CONFIDENTIAL (contain answers/passwords) ----
+ROSTER.md
+credentials.csv
+
+# ---- Python tool (local-use only; not deployed) ----
+tool/venv/
+tool/__pycache__/
+**/__pycache__/
+*.pyc
+
+# ---- misc ----
+.DS_Store
+npm-debug.log*
+.vscode/
+.idea/
